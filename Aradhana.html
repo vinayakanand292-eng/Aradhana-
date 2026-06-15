@@ -101,10 +101,10 @@ z-index:9999;
 
 <body>
 
-<!-- 🎵 KHAT SONG (FIXED ID) -->
+<!-- 🎵 MUSIC (FIXED) -->
 <iframe id="music"
 width="0" height="0"
-src="https://www.youtube.com/embed/LUgpPmj6nR8?enablejsapi=1"
+src="https://www.youtube.com/embed/LUgpPmj6nR8?autoplay=0"
 frameborder="0"
 allow="autoplay">
 </iframe>
@@ -112,21 +112,15 @@ allow="autoplay">
 <!-- START SCREEN -->
 <div id="startScreen">
 <h2>🎵 Tap to Start Experience</h2>
-<button onclick="startEverything()" style="
-padding:15px 25px;
-font-size:18px;
-border:none;
-border-radius:20px;
-background:#00c853;
-color:white;
-cursor:pointer;">
-Start 💖
-</button>
+<button onclick="startEverything()"
+style="padding:15px 25px;font-size:18px;border:none;border-radius:20px;background:#00c853;color:white;">
+Start 💖</button>
 </div>
 
 <!-- PAGE 1 -->
 <div class="page" id="p1">
 <h1>Kya tum meri sabse acchi dost banogi Aradhana? 💖</h1>
+
 <div style="position:relative;">
 <button class="yes" onclick="next(2)">YES 😊</button>
 <button class="no" id="noBtn">NO 😏</button>
@@ -189,15 +183,26 @@ Jise kabhi door hone na denge ❤️
 
 <script>
 
+let noBtn;
+
 function startEverything(){
 document.getElementById("startScreen").style.display="none";
 
-// start music after click (mobile safe)
 let m=document.getElementById("music");
-m.src=m.src+"&autoplay=1";
+m.src="https://www.youtube.com/embed/LUgpPmj6nR8?autoplay=1";
 
 // show page 1
 document.getElementById("p1").classList.add("active");
+
+// NO button init AFTER page loads
+noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",function(){
+let x=Math.random()*200;
+let y=Math.random()*200;
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+});
 }
 
 // page switch
@@ -205,15 +210,6 @@ function next(n){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById('p'+n).classList.add('active');
 }
-
-// NO button escape
-let noBtn=document.getElementById("noBtn");
-noBtn.addEventListener("mouseover",function(){
-let x=Math.random()*200;
-let y=Math.random()*200;
-noBtn.style.left=x+"px";
-noBtn.style.top=y+"px";
-});
 
 // reply
 function sendReply(){
